@@ -2,6 +2,13 @@
 
 O projeto segue versionamento semântico. O estado inicial é **experimental**.
 
+## [0.1.2] - 2026-11-30
+
+### Corrigido
+- CLI e relatórios SARIF usam a versão do pacote; o gerador ZIP lê a versão do manifesto.
+- Atualização das Actions oficiais de checkout e configuração Python, com referências fixadas por SHA.
+- Publicação de wheel, sdist e checksums vinculada à aprovação do CI e ao commit exato da main.
+
 ## [0.1.0] - 2026-11-05
 
 ### Incluído

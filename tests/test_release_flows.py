@@ -113,3 +113,15 @@ def test_sarif_findings_have_rule_definition(tmp_path, pki_factory):
     for result in run["results"]:
         assert result["ruleId"] in declared
         assert result["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
+
+
+def test_cli_and_sarif_version_agree(capsys, pki_factory, tmp_path):
+    from certdelta import __version__
+    from certdelta.inspector import scan
+
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
+    assert capsys.readouterr().out.strip() == f"CertDelta {__version__}"
+    manifest, _, _ = pki_factory(tmp_path)
+    assert to_sarif(scan(manifest))["runs"][0]["tool"]["driver"]["version"] == __version__

@@ -12,7 +12,7 @@
 [![CI](https://github.com/felipewatter/certdelta/actions/workflows/ci.yml/badge.svg)](https://github.com/felipewatter/certdelta/actions/workflows/ci.yml)
 [![Offline](https://img.shields.io/badge/network-offline%20only-blue)](docs/THREAT_MODEL.md)
 
-**Autor:** [Felipe Watter](https://github.com/felipewatter) · **Licença:** MIT · **Versão:** 0.1.0 (experimental)
+**Autor:** [Felipe Watter](https://github.com/felipewatter) · **Licença:** MIT · **Versão:** 0.1.2 (experimental)
 
 </div>
 
@@ -239,7 +239,7 @@ A integração conectada ao ChatGPT não dispõe das operações de **criação 
 bash scripts/publish-gh.sh
 ```
 
-As rotinas exigem **Pytest, Ruff, pip-audit, build, integridade SHA-256 e CI do GitHub Actions aprovado** antes de publicar o release `v0.1.0` com ZIP e checksum, após criar **o novo repositório público `felipewatter/certdelta`**. Não devem ser executadas em repositórios existentes; interrompem a publicação se o destino já existir. Consulte [`docs/RELEASING.md`](docs/RELEASING.md).
+O GitHub Actions executa Pytest, Ruff, pip-audit e build antes da publicação do release com wheel, sdist e SHA-256. Os scripts de bootstrap são históricos e não devem ser executados em repositórios existentes. Consulte [`docs/RELEASING.md`](docs/RELEASING.md).
 
 ## 12. Referências técnicas e precedentes
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 
+from certdelta import __version__
 from certdelta.model import Report
 
 
@@ -15,7 +16,7 @@ def to_sarif(report: Report) -> dict:
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "version": "2.1.0",
         "runs": [{
-            "tool": {"driver": {"name": "CertDelta", "version": "0.1.0",
+            "tool": {"driver": {"name": "CertDelta", "version": __version__,
                                 "informationUri": "https://github.com/felipewatter/certdelta",
                                 "rules": [{"id": rule, "name": rule, "shortDescription": {"text": rule},
                                            "help": {"text": details[rule]}} for rule in ids]}},

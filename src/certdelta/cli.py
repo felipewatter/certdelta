@@ -7,6 +7,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from certdelta import __version__
 from certdelta.drift import diff
 from certdelta.inspector import scan
 from certdelta.loader import InputError
@@ -18,7 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="certdelta", description="Offline PKI trust and certificate identity drift gate",
     )
-    parser.add_argument("--version", action="version", version="CertDelta 0.1.0")
+    parser.add_argument("--version", action="version", version=f"CertDelta {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("scan", "diff"):
         p = commands.add_parser(name, help=("Audit a certificate manifest" if name == "scan" else

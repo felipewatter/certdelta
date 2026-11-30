@@ -1,18 +1,10 @@
-# Publicação automática do CertDelta
+# Publicação do CertDelta
 
-O workflow .github/workflows/ci.yml testa a aplicação no Python 3.11, 3.12 e 3.13. Cada job executa testes automatizados, Ruff, build Python e pip-audit. O job **release** depende de aprovação de toda a matriz e roda exclusivamente em push para main.
+O workflow `ci.yml` valida Python 3.11, 3.12 e 3.13 (Pytest, Ruff, build e pip-audit). O workflow `publish-v0.1.2.yml` publica somente após CI de push para `main` bem-sucedido, verificando o SHA testado, o HEAD remoto e a versão do manifesto. A etapa de publicação utiliza `contents: write`; os testes usam `contents: read`.
 
-**Autorização de escrita:** somente o job release recebe contents: write; os demais jobs e PRs rodam com contents: read. O job release compara versão do pyproject.toml, gera ZIP determinístico, verifica CRC, SHA-256 e rejeita chaves privadas nos assets.
+O release `v0.1.2` contém wheel, sdist e SHA256SUMS. Nenhuma tag existente é movida. Os scripts de bootstrap são históricos e não se destinam ao repositório já existente. Para futuras versões, atualize a versão e o workflow de publicação de forma coerente e confira todos os checks antes de publicar.
 
-A tag v0.1.0 e o release GitHub são criados com o GITHUB_TOKEN pelo comando gh release create, apontando para o SHA de commit testado. Reexecuções não alteram releases já publicados.
-
-Não é necessário usar GitHub CLI no computador. Se o CI falhar, o release **não** é criado. Corrija o erro antes de reenviar. Se a organização bloquear contents: write para workflows, habilite as permissões apropriadas em Settings > Actions > General.
-
-## Conferência
-
-~~~bash
-gh run list -R felipewatter/certdelta --limit 5
-gh release view v0.1.0 -R felipewatter/certdelta
-~~~
-
-Antes de aprovar versão, confirme o histórico do Actions e a integridade SHA-256 do ZIP distribuído.
+```bash
+gh run list -R felipewatter/certdelta --limit 10
+gh release view v0.1.2 -R felipewatter/certdelta
+```
